@@ -60,6 +60,16 @@ function initSchema(database) {
       FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE
     );
   `);
+
+  const bcrypt = require('bcryptjs');
+  const adminEmail = 'admin@eventix.com';
+  const existingAdmin = database.prepare('SELECT id FROM users WHERE email = ?').get(adminEmail);
+  if (!existingAdmin) {
+    const hash = bcrypt.hashSync('admin123', 10);
+    database
+      .prepare('INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)')
+      .run('Admin', adminEmail, hash, 'admin');
+  }
 }
 
 /**

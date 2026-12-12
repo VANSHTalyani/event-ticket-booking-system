@@ -229,19 +229,6 @@ export default function App() {
                 className="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 focus:outline-none focus:border-indigo-500"
               />
             </div>
-            {authMode === 'register' && (
-              <div>
-                <label className="block text-sm text-slate-300 mb-1">Role</label>
-                <select
-                  value={authForm.role}
-                  onChange={(e) => setAuthForm({ ...authForm, role: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 focus:outline-none focus:border-indigo-500"
-                >
-                  <option value="user">User</option>
-                  <option value="admin">Admin</option>
-                </select>
-              </div>
-            )}
             <button
               type="submit"
               className="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 font-semibold transition cursor-pointer"
@@ -358,7 +345,7 @@ export default function App() {
               </select>
               <input
                 type="number"
-                placeholder="Max Price ($)"
+                placeholder="Max Price (₹)"
                 value={filters.maxPrice}
                 onChange={(e) => setFilters({ ...filters, maxPrice: e.target.value })}
                 className="px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm"
@@ -415,7 +402,7 @@ export default function App() {
 
                       <div className="flex items-center justify-between pt-4 border-t border-slate-800">
                         <div>
-                          <div className="text-lg font-bold text-emerald-400">${ev.ticketPrice}</div>
+                          <div className="text-lg font-bold text-emerald-400">₹{ev.ticketPrice}</div>
                           <div className="text-xs text-slate-400">
                             {isSoldOut ? 'Sold Out' : `${ev.seatsAvailable} seats left`}
                           </div>
@@ -475,7 +462,7 @@ export default function App() {
                       </p>
                       <p className="text-sm text-slate-300 mt-1">
                         Tickets: <span className="font-semibold">{b.tickets}</span> • Total:{' '}
-                        <span className="font-semibold text-emerald-400">${b.totalPrice}</span>
+                        <span className="font-semibold text-emerald-400">₹{b.totalPrice}</span>
                       </p>
                     </div>
                     {canCancel && (
@@ -544,7 +531,7 @@ export default function App() {
                 <input
                   type="number"
                   step="0.01"
-                  placeholder="Ticket Price ($)"
+                  placeholder="Ticket Price (₹)"
                   required
                   value={eventForm.ticketPrice}
                   onChange={(e) => setEventForm({ ...eventForm, ticketPrice: e.target.value })}
@@ -601,7 +588,7 @@ export default function App() {
                       {ev.name} <span className="text-xs text-slate-400">({ev.eventCode})</span>
                     </div>
                     <div className="text-xs text-slate-400">
-                      {ev.venue} • ${ev.ticketPrice} • {ev.seatsAvailable} seats
+                      {ev.venue} • ₹{ev.ticketPrice} • {ev.seatsAvailable} seats
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -672,7 +659,7 @@ export default function App() {
               <div className="text-sm text-slate-300">
                 Total:{' '}
                 <span className="font-bold text-emerald-400">
-                  ${(bookingEvent.ticketPrice * Number(ticketCount || 0)).toFixed(2)}
+                  ₹{(bookingEvent.ticketPrice * Number(ticketCount || 0)).toFixed(2)}
                 </span>
               </div>
               <div className="flex gap-2">

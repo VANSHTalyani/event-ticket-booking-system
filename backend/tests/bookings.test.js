@@ -22,11 +22,9 @@ beforeEach(async () => {
   }
   getDb();
 
-  const adminRes = await request(app).post('/api/auth/register').send({
-    name: 'Admin',
-    email: 'admin@example.com',
-    password: 'password123',
-    role: 'admin',
+  const adminRes = await request(app).post('/api/auth/login').send({
+    email: 'admin@eventix.com',
+    password: 'admin123',
   });
   adminToken = adminRes.body.token;
 

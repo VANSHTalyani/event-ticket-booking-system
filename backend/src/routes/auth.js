@@ -24,7 +24,7 @@ router.post('/register', async (req, res) => {
   }
 
   const hashedPassword = await bcrypt.hash(password, 10);
-  const userRole = role === 'admin' ? 'admin' : 'user';
+  const userRole = 'user';
 
   const result = db
     .prepare('INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)')
