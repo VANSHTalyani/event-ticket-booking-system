@@ -28,8 +28,8 @@ npm run dev     # Starts Vite dev server on http://localhost:5173
 
 ### 3. Admin Credentials
 Public registration always creates a standard `user` account. Use the seeded admin account to access the Admin Panel:
-- **Email**: `admin@eventix.com`
-- **Password**: `admin123`
+- **Email**: `admin@storerating.co`
+- **Password**: `Admin@12345!`
 
 ## API Endpoints
 | Method | Endpoint | Access | Description |
